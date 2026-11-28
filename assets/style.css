@@ -217,7 +217,7 @@ h1{animation:fadeUp .75s var(--ease-out) .12s both}
   place-content:center;
   gap:10px;
 }
-.win form{margin-top:20px}
+.win form{position:absolute;right:clamp(18px,4vw,36px);bottom:clamp(18px,4vh,36px);margin:0}
 .win-kicker{
   margin:0;
   font-size:clamp(20px,4.6vw,42px);
@@ -226,6 +226,14 @@ h1{animation:fadeUp .75s var(--ease-out) .12s both}
   color:var(--blue);
   opacity:1;
   animation:slam .5s var(--ease-out) both;
+}
+.win-quote{
+  margin:clamp(14px,2.6vh,24px) 0 0;
+  color:var(--muted);
+  font-size:clamp(13px,2.3vw,20px);
+  line-height:1.4;
+  letter-spacing:.02em;
+  animation:fadeIn .5s ease .25s both;
 }
 .win::backdrop{background:var(--bg)}
 .win-word{
