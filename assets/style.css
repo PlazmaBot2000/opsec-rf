@@ -5,7 +5,7 @@
   --dim:#7a7264;
   --blue:#d9431f;
   --blue-lit:#f0724a;
-  --display:'Unbounded',system-ui,sans-serif;
+  --display:'Impact','Haettenschweiler','Oswald','Arial Narrow',system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,monospace;
   --ease-out:cubic-bezier(.23,1,.32,1);
 }
@@ -91,10 +91,10 @@ main{
 h1{
   margin:0;
   font-family:var(--display);
-  font-weight:900;
-  font-size:clamp(2.6rem,9vw,5.1rem);
-  line-height:.95;
-  letter-spacing:-.035em;
+  font-weight:400;
+  font-size:clamp(3.1rem,12vw,7.6rem);
+  line-height:.92;
+  letter-spacing:-.005em;
 }
 
 .mark{
@@ -236,8 +236,8 @@ h1{animation:fadeUp .75s var(--ease-out) .12s both}
 .win-word{
   margin:0;
   font-family:var(--display);
-  font-weight:900;
-  font-size:clamp(2.6rem,13vw,8rem);
+  font-weight:400;
+  font-size:clamp(3.4rem,14vw,9rem);
   line-height:.9;
   letter-spacing:-.04em;
   animation:slam .5s var(--ease-out) both;
