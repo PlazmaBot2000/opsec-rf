@@ -4,16 +4,12 @@
 
   const mark = document.getElementById('mark');
   const letters = mark ? Array.from(mark.querySelectorAll('.l')) : [];
-  const winsEl = document.getElementById('wins');
-  const winsBox = document.getElementById('winsBox');
   const win = document.getElementById('win');
   const wBtn = document.getElementById('w');
 
   /* счётчик побед */
   let wins = 0;
   try { wins = Number(localStorage.getItem('opsec-wins')) || 0; } catch (e) {}
-  const paint = () => { if (winsEl) winsEl.textContent = String(wins); };
-  paint();
 
   /* буквы разбегаются под курсором */
   const rnd = n => (Math.random() * 2 - 1) * n;
@@ -33,13 +29,7 @@
   if (mark) {
     mark.addEventListener('click', () => {
       wins += 1;
-      paint();
       try { localStorage.setItem('opsec-wins', String(wins)); } catch (e) {}
-      if (winsBox) {
-        winsBox.classList.remove('pop');
-        void winsBox.offsetWidth;
-        winsBox.classList.add('pop');
-      }
       if (!reduce) {
         mark.classList.remove('glitch');
         void mark.offsetWidth;
