@@ -153,8 +153,8 @@ h1{animation:fadeUp .75s var(--ease-out) .12s both}
   display:flex;
   flex-wrap:wrap;
   justify-content:center;
-  gap:6px 20px;
-  margin-top:clamp(14px,2.4vh,20px);
+  gap:8px 22px;
+  margin-top:clamp(30px,5.4vh,48px);
   font-size:14px;
 }
 .links a{
