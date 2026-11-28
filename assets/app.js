@@ -27,34 +27,6 @@
   /* счётчик побед */
   let wins = 0;
 
-  /* аура идёт за курсором */
-  const aura = document.querySelector('.aura');
-  if (aura && fine && !reduce) {
-    document.body.classList.add('has-aura');
-    let tx = innerWidth / 2, ty = innerHeight * 0.45;
-    let cx = tx, cy = ty, raf = 0, prev = 0;
-    const paint = () => {
-      aura.style.setProperty('--mx', cx.toFixed(1) + 'px');
-      aura.style.setProperty('--my', cy.toFixed(1) + 'px');
-    };
-    paint();
-    const tick = t => {
-      const dt = Math.min(0.05, (t - prev) / 1000 || 0.016);
-      prev = t;
-      const k = 1 - Math.exp(-11 * dt);
-      cx += (tx - cx) * k;
-      cy += (ty - cy) * k;
-      paint();
-      if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.4) {
-        raf = requestAnimationFrame(tick);
-      } else { cx = tx; cy = ty; paint(); raf = 0; }
-    };
-    addEventListener('pointermove', e => {
-      tx = e.clientX; ty = e.clientY;
-      if (!raf) { prev = performance.now(); raf = requestAnimationFrame(tick); }
-    }, { passive: true });
-  }
-
   /* буквы отталкиваются от курсора */
   if (mark && fine && !reduce) {
     let rects = [], px = 0, py = 0;
