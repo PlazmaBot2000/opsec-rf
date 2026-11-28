@@ -6,7 +6,7 @@
   --blue:#d9431f;
   --blue-lit:#f0724a;
   --display:'Impact','Haettenschweiler','Oswald','Arial Narrow',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --mono:'Impact','Haettenschweiler','Oswald','Arial Narrow',system-ui,sans-serif;
   --ease-out:cubic-bezier(.23,1,.32,1);
 }
 
@@ -81,8 +81,8 @@ main{
 .kicker{
   margin:0 0 clamp(14px,2.4vh,22px);
   color:var(--muted);
-  font-size:clamp(1rem,1.55vw,1.35rem);
-  letter-spacing:.06em;
+  font-size:clamp(1.05rem,1.7vw,1.5rem);
+  letter-spacing:.04em;
   transition:color .15s ease;
 }
 .kicker .wletter{color:var(--blue-lit)}
@@ -92,7 +92,7 @@ h1{
   margin:0;
   font-family:var(--display);
   font-weight:400;
-  font-size:clamp(3.1rem,12vw,7.6rem);
+  font-size:clamp(3.5rem,13vw,8.6rem);
   line-height:.92;
   letter-spacing:-.005em;
 }
@@ -150,7 +150,7 @@ h1{animation:fadeUp .75s var(--ease-out) .12s both}
   justify-content:center;
   gap:6px 20px;
   margin-top:clamp(22px,4vh,34px);
-  font-size:13px;
+  font-size:14px;
 }
 .links a{
   position:relative;
@@ -177,7 +177,7 @@ h1{animation:fadeUp .75s var(--ease-out) .12s both}
   display:flex;
   justify-content:center;
   text-align:center;
-  font-size:13px;
+  font-size:14px;
   color:var(--muted);
 }
 .foot p{margin:0}
