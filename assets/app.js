@@ -2,29 +2,15 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* восстановление правленого текста */
+  /* чистим возможные старые сохранения */
+  try {
+    ['opsec-sheet-v1', 'opsec-wins', 'opsec-flags', 'opsec-eggs']
+      .forEach(k => localStorage.removeItem(k));
+  } catch (e) {}
+
+  /* правка текста — только в рамках страницы, без сохранения */
   const sheet = document.getElementById('sheet');
-  const DOC_KEY = 'opsec-sheet-v1';
   if (sheet) {
-    try {
-      const saved = localStorage.getItem(DOC_KEY);
-      if (saved) {
-        sheet.innerHTML = saved;
-        sheet.querySelectorAll('.live,.glitch').forEach(el => el.classList.remove('live', 'glitch'));
-        sheet.querySelectorAll('.l').forEach(el => el.style.transform = '');
-        sheet.querySelectorAll('.caret').forEach(el => el.remove());
-      }
-    } catch (e) {}
-
-    let saveTimer = 0;
-    sheet.addEventListener('input', () => {
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => {
-        try { localStorage.setItem(DOC_KEY, sheet.innerHTML); } catch (e) {}
-      }, 350);
-    });
-
-    // ссылки внутри редактируемого текста: ctrl/cmd + клик
     sheet.addEventListener('click', e => {
       const a = e.target.closest('a[href]');
       if (a && (e.ctrlKey || e.metaKey)) {
@@ -41,7 +27,6 @@
 
   /* счётчик побед */
   let wins = 0;
-  try { wins = Number(localStorage.getItem('opsec-wins')) || 0; } catch (e) {}
 
   /* аура идёт за курсором */
   const aura = document.querySelector('.aura');
@@ -105,7 +90,6 @@
   if (mark) {
     mark.addEventListener('click', () => {
       wins += 1;
-      try { localStorage.setItem('opsec-wins', String(wins)); } catch (e) {}
       if (!reduce) {
         mark.classList.remove('glitch');
         void mark.offsetWidth;
