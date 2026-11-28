@@ -12,6 +12,7 @@
         sheet.innerHTML = saved;
         sheet.querySelectorAll('.live,.glitch').forEach(el => el.classList.remove('live', 'glitch'));
         sheet.querySelectorAll('.l').forEach(el => el.style.transform = '');
+        sheet.querySelectorAll('.caret').forEach(el => el.remove());
       }
     } catch (e) {}
 
