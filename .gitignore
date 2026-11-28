@@ -1,6 +1,5 @@
 bin/
 bore
 bore.tgz
-*.png
+shot-*.png
 server.log
-.psi.json
