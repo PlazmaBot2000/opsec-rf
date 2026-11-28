@@ -3,55 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>опсек.рф</title>
-<meta name="description" content="Россия. Путин. Победа.">
-<meta name="theme-color" content="#000000">
-<meta property="og:title" content="опсек.рф">
-<meta property="og:description" content="теневая сборная w">
+<title>опсек.рф — ну, погоди!</title>
+<meta name="description" content="Волк ловит яйца. Теневая сборная w.">
+<meta name="theme-color" content="#efe9dd">
+<meta property="og:title" content="опсек.рф — ну, погоди!">
+<meta property="og:description" content="волк ловит яйца">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/opsec.png">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Yq6W-LOTXCb04q32xlpwv8ZfrxE.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
-<!-- тут ничего нет. не смотри. -->
 
-<header class="bar">
-  <a class="brand" href="/" aria-label="опсек.рф — на главную">
-    <img src="assets/mark.svg" alt="" width="40" height="40">
-    <span>опсек.рф</span>
-  </a>
-</header>
+<main class="page">
 
-<main>
-  <button type="button" class="kicker" id="w">теневая сборная <span class="wletter">w</span></button>
+  <header class="top">
+    <span class="brand">опсек<span>.рф</span></span>
+    <span class="tag">теневая сборная w</span>
+  </header>
 
-  <h1>
-    <button type="button" class="mark" id="mark" aria-label="опсек.рф"><span class="l">о</span><span class="l">п</span><span class="l">с</span><span class="l">е</span><span class="l">к</span><span class="l rf">.</span><span class="l rf">р</span><span class="l rf">ф</span></button><span class="caret" aria-hidden="true"></span>
-  </h1>
+  <section class="game" aria-label="игра: волк ловит яйца">
+    <div class="screen">
+      <canvas id="cv" width="640" height="360"></canvas>
+      <span class="glass" aria-hidden="true"></span>
+      <div class="ov" id="ov">
+        <p class="ov-t">ну, погоди!</p>
+        <p class="ov-s">волк ловит яйца. три промаха — и всё.</p>
+        <p class="ov-b">нажми, чтобы начать</p>
+      </div>
+    </div>
+    <p class="hint">тапай по дорожке · ← → · пробел — заново</p>
+  </section>
 
   <nav class="links" aria-label="Ссылки">
     <a href="https://github.com/vix-project/vix" target="_blank" rel="noopener">vix</a>
-    <a href="https://t.me/zexusktmh" target="_blank" rel="noopener">телеграм</a>
+    <a href="https://t.me/zexusktmh" target="_blank" rel="noopener">лучший телеграм канал</a>
     <a href="https://хаскеллпобеда.рф/" target="_blank" rel="noopener">хаскеллпобеда.рф</a>
     <a href="https://никспобеда.рф" target="_blank" rel="noopener">никспобеда.рф</a>
     <a href="https://зигпобеда.рф" target="_blank" rel="noopener">зигпобеда.рф</a>
     <a href="https://победапобеда.рф/" target="_blank" rel="noopener">больше побед</a>
   </nav>
 
+  <footer class="foot">
+    <p>Наши команды: <span>We are deepseek</span> и <button type="button" class="flag" id="flag" title="скопировать флаг">DHCP{idor}</button></p>
+  </footer>
+
 </main>
 
-<footer class="foot">
-  <p>Наши команды: <span>We are deepseek</span> и <span>DHCP{idor}</span></p>
-</footer>
+<div class="toast" id="toast" role="status"></div>
 
-<dialog class="win" id="win" aria-label="Победа">
-  <p class="win-word">победа</p>
-  <form method="dialog"><button class="win-close">закрыть</button></form>
-</dialog>
-
-<script src="assets/app.js?v=3" defer></script>
+<script src="assets/app.js?v=9" defer></script>
 </body>
 </html>
