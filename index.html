@@ -7,32 +7,31 @@
 <meta name="description" content="Россия. Путин. Победа.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="опсек.рф">
-<meta property="og:description" content="теневая сборная www &lt;3">
+<meta property="og:description" content="теневая сборная w">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/opsec.png">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Yq6W-LOTXCb04q32xlpwv8ZfrxE.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 <!-- тут ничего нет. не смотри. -->
 
 <header class="bar">
-  <a class="brand" href="/" aria-label="опсек.рф">
-    <img src="assets/mark.svg" alt="" width="20" height="20">
+  <a class="brand" href="/" aria-label="опсек.рф — на главную">
+    <img src="assets/mark.svg" alt="" width="40" height="40">
     <span>опсек.рф</span>
   </a>
-  <span class="clock"><span id="clock">--:--</span> msk</span>
+  <span class="wins" id="winsBox">побед: <b id="wins">0</b></span>
 </header>
 
 <main>
-  <p class="kicker">// теневая сборная www &lt;3</p>
+  <button type="button" class="kicker" id="w">теневая сборная <span class="wletter">w</span></button>
 
-  <h1>опсек<span class="rf">.рф</span><span class="caret" aria-hidden="true"></span></h1>
-
-  <p class="motd">Россия. Путин. Победа.</p>
-  <p class="note">дистрибутива нет. терминал выключен. ларп‑спуфинг идёт.</p>
+  <h1>
+    <button type="button" class="mark" id="mark" aria-label="опсек.рф"><span class="l">о</span><span class="l">п</span><span class="l">с</span><span class="l">е</span><span class="l">к</span><span class="l rf">.</span><span class="l rf">р</span><span class="l rf">ф</span></button><span class="caret" aria-hidden="true"></span>
+  </h1>
 
   <nav class="links" aria-label="Ссылки">
     <a href="https://github.com/vix-project/vix" target="_blank" rel="noopener">vix</a>
@@ -46,18 +45,17 @@
     <p>«Где мои дети?»</p>
     <p class="rf">«Я их съел.»</p>
   </blockquote>
-
-  <div class="gag">
-    <button type="button" id="check" class="cmd" title="не нажимай">[ ./opsec --check ]</button>
-    <div id="out" class="out" aria-live="polite"></div>
-  </div>
 </main>
 
-<footer class="bar foot">
-  <p>© 2026 · генеральный спонсор: We are deepseek и DHCP{idor}</p>
-  <p>я фанатка LMS</p>
+<footer class="foot">
+  <p>© 2026 · генеральный спонсор: <span>We are deepseek</span> и <span>DHCP{idor}</span></p>
 </footer>
 
-<script src="assets/app.js?v=2" defer></script>
+<dialog class="win" id="win" aria-label="Победа">
+  <p class="win-word">победа</p>
+  <form method="dialog"><button class="win-close">закрыть</button></form>
+</dialog>
+
+<script src="assets/app.js?v=3" defer></script>
 </body>
 </html>

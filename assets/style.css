@@ -1,12 +1,13 @@
 :root{
   --bg:#000;
   --ink:#f2f5fb;
-  --muted:#7b8698;
+  --muted:#8b96a8;
   --dim:#6f7a8e;
   --blue:#2f6bff;
   --blue-lit:#8fa8ff;
   --display:'Unbounded',system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease-out:cubic-bezier(.23,1,.32,1);
 }
 
 *{box-sizing:border-box}
@@ -17,7 +18,6 @@ body{
   padding:20px clamp(16px,4vw,34px);
   display:flex;
   flex-direction:column;
-  gap:0;
   background:var(--bg);
   color:var(--ink);
   font-family:var(--mono);
@@ -28,32 +28,43 @@ body{
 }
 
 ::selection{background:var(--blue);color:#fff}
-
 a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a:focus-visible,button:focus-visible{outline:1px dashed var(--blue-lit);outline-offset:4px}
 
-/* ---------- верх / низ ---------- */
+/* ---------- верх ---------- */
 .bar{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:16px;
-  font-size:11px;
-  letter-spacing:.08em;
-  color:var(--dim);
 }
 .brand{
   display:inline-flex;
   align-items:center;
-  gap:8px;
-  color:var(--muted);
+  gap:10px;
+  color:var(--ink);
   text-decoration:none;
-  font-size:11.5px;
+  font-size:15px;
+  letter-spacing:.01em;
 }
-.brand img{opacity:.85}
-.brand:hover{color:var(--ink)}
+.brand img{display:block}
+.brand:hover span{color:var(--blue-lit)}
 
-.clock{white-space:nowrap;font-variant-numeric:tabular-nums}
+.wins{
+  font-size:11.5px;
+  letter-spacing:.05em;
+  color:var(--dim);
+  white-space:nowrap;
+}
+.wins b{
+  display:inline-block;
+  color:var(--ink);
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+}
+.wins.pop b{animation:pop .22s var(--ease-out)}
+@keyframes pop{50%{transform:translateY(-3px) scale(1.2)}}
 
 /* ---------- середина ---------- */
 main{
@@ -63,15 +74,18 @@ main{
   align-items:center;
   justify-content:center;
   text-align:center;
-  padding:clamp(36px,7vh,84px) 0 clamp(28px,5vh,56px);
+  padding:clamp(32px,6vh,76px) 0 clamp(24px,4vh,48px);
 }
 
 .kicker{
   margin:0 0 clamp(14px,2.4vh,22px);
-  color:var(--blue-lit);
+  color:var(--muted);
   font-size:11.5px;
-  letter-spacing:.05em;
+  letter-spacing:.08em;
+  transition:color .15s ease;
 }
+.kicker .wletter{color:var(--blue-lit)}
+.kicker:hover{color:var(--ink)}
 
 h1{
   margin:0;
@@ -81,7 +95,25 @@ h1{
   line-height:.95;
   letter-spacing:-.035em;
 }
-h1 .rf{color:var(--blue)}
+
+.mark{
+  display:inline-block;
+  font:inherit;
+  letter-spacing:inherit;
+  line-height:inherit;
+}
+.mark .l{
+  display:inline-block;
+  transition:transform .35s var(--ease-out);
+}
+.mark .rf{color:var(--blue)}
+.mark.glitch{animation:glitch .4s steps(2,end)}
+@keyframes glitch{
+  0%,100%{transform:none;text-shadow:none}
+  20%{transform:translate(-2px,1px);text-shadow:3px 0 var(--blue),-3px 0 #fff}
+  40%{transform:translate(2px,-1px);text-shadow:-3px 0 var(--blue),3px 0 #fff}
+  60%{transform:translate(-1px,-1px);text-shadow:none}
+}
 
 .caret{
   display:inline-block;
@@ -94,20 +126,7 @@ h1 .rf{color:var(--blue)}
 }
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 
-.motd{
-  margin:clamp(18px,3vh,26px) 0 0;
-  font-size:11.5px;
-  letter-spacing:.2em;
-  color:var(--muted);
-  text-transform:uppercase;
-}
 
-.note{
-  margin:8px 0 0;
-  max-width:60ch;
-  font-size:13px;
-  color:var(--muted);
-}
 
 .links{
   display:flex;
@@ -118,7 +137,6 @@ h1 .rf{color:var(--blue)}
   font-size:13px;
 }
 .links a{
-  color:var(--ink);
   text-decoration:underline;
   text-decoration-color:rgba(47,107,255,.55);
   text-underline-offset:4px;
@@ -137,62 +155,70 @@ h1 .rf{color:var(--blue)}
 .quote p{margin:0}
 .quote .rf{color:var(--blue)}
 
-/* ---------- рофл ---------- */
-.gag{
-  margin-top:clamp(26px,4.6vh,44px);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:10px;
-}
-.cmd{
-  appearance:none;
-  background:none;
-  border:0;
-  padding:4px 2px;
-  font:inherit;
-  font-size:12px;
-  letter-spacing:.02em;
-  color:var(--blue-lit);
-  cursor:pointer;
-  transition:color .15s ease;
-}
-.cmd:hover{color:var(--ink)}
-
-.out{
-  min-height:4.4em;
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-  font-size:11.5px;
-  line-height:1.65;
-  color:var(--dim);
-}
-.out{text-align:left}
-.out div{opacity:0;animation:show .22s ease forwards}
-.out .ok{color:var(--blue-lit)}
-.out .bad{color:var(--ink)}
-@keyframes show{to{opacity:1}}
-
 /* ---------- подвал ---------- */
 .foot{
-  flex-wrap:wrap;
-  row-gap:4px;
-  font-size:10.5px;
-  color:var(--dim);
+  display:flex;
+  justify-content:center;
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
 }
 .foot p{margin:0}
+.foot span{color:var(--ink)}
+
+/* ---------- победа ---------- */
+.win{
+  width:100%;
+  max-width:none;
+  height:100%;
+  max-height:none;
+  margin:0;
+  border:0;
+  padding:0;
+  background:var(--blue);
+  color:#fff;
+  text-align:center;
+  overflow:hidden;
+}
+.win[open]{
+  display:grid;
+  place-content:center;
+  gap:30px;
+}
+.win::backdrop{background:var(--blue)}
+.win-word{
+  margin:0;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(2.6rem,13vw,8rem);
+  line-height:.9;
+  letter-spacing:-.04em;
+  animation:slam .5s var(--ease-out) both;
+}
+@keyframes slam{from{transform:scale(1.3);opacity:0}to{transform:scale(1);opacity:1}}
+.win-close{
+  border:1px solid rgba(255,255,255,.55);
+  padding:8px 20px;
+  font-size:12px;
+  letter-spacing:.04em;
+  transition:background .15s ease,color .15s ease;
+}
+.win-close:hover{background:#fff;color:var(--blue)}
 
 @media (max-width:560px){
   body{padding:16px 18px}
-  .foot{justify-content:center;text-align:center}
+  .brand{font-size:13px;gap:8px}
+  .brand img{width:34px;height:34px}
   h1{font-size:clamp(2.4rem,13vw,3.4rem)}
   .quote{font-size:clamp(1.55rem,7.6vw,2.2rem)}
-  .note{font-size:12.5px}
+  .foot{font-size:12px}
 }
 
 @media (prefers-reduced-motion:reduce){
   .caret{animation:none}
-  .out div{animation:none;opacity:1}
-  .links a,.cmd{transition:none}
+  .mark.glitch{animation:none}
+  .mark .l{transition:none}
+  .win-word{animation:none}
+  .wins.pop b{animation:none}
+  .links a,.kicker,.win-close{transition:none}
 }
