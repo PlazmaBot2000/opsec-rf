@@ -141,6 +141,7 @@ h1{animation:fadeUp .75s var(--ease-out) .12s both}
   border-radius:7px;
   background:var(--blue);
   color:var(--ink);
+  text-decoration:none;
   font:400 clamp(12px,1.45vw,15px)/1.1 var(--display);
   letter-spacing:.012em;
   transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s var(--ease-out);
