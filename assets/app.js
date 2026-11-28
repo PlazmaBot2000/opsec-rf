@@ -19,6 +19,21 @@
     });
   }
 
+  /* курсор ввода сразу после «опсек.рф» (только на десктопе) */
+  if (sheet && fine && !reduce) {
+    setTimeout(() => {
+      const h1 = sheet.querySelector('h1');
+      if (!h1) return;
+      sheet.focus({ preventScroll: true });
+      const range = document.createRange();
+      range.selectNodeContents(h1);
+      range.collapse(false);
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }, 420);
+  }
+
   const mark = document.getElementById('mark');
   const letters = mark ? Array.from(mark.querySelectorAll('.l')) : [];
   const win = document.getElementById('win');
