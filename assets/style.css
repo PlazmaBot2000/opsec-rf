@@ -277,7 +277,7 @@ h1{animation:fadeUp .75s var(--ease-out) .12s both}
 .sheet:focus,.sheet:focus-visible{outline:none}
 .sheet:focus-within .mark .l{transform:none!important;transition:none}
 .sheet:focus-within .kicker{color:var(--ink)}
-.sheet a{cursor:text}
+.sheet a{cursor:pointer}
 .sheet a:hover{color:var(--blue-lit)}
 
 .stack{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}

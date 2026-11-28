@@ -13,10 +13,9 @@
   if (sheet) {
     sheet.addEventListener('click', e => {
       const a = e.target.closest('a[href]');
-      if (a && (e.ctrlKey || e.metaKey)) {
-        e.preventDefault();
-        window.open(a.href, '_blank', 'noopener');
-      }
+      if (!a) return;
+      e.preventDefault();
+      window.open(a.href, '_blank', 'noopener');
     });
   }
 
