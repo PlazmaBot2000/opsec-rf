@@ -69,7 +69,7 @@ body.has-aura .aura{opacity:1}
 
 /* ---------- середина ---------- */
 main{
-  flex:1;
+  flex:0 1 auto;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -260,4 +260,48 @@ h1{animation:fadeUp .75s var(--ease-out) .12s both}
   .mark .l{transition:none}
   .win-word{animation:none}
   .links a,.kicker,.win-close{transition:none}
+}
+
+/* ---------- правка текста ---------- */
+.sheet{caret-color:var(--blue);outline:none}
+.sheet:focus,.sheet:focus-visible{outline:none}
+.sheet:focus-within .mark .l{transform:none!important;transition:none}
+.sheet:focus-within .kicker{color:var(--ink)}
+.sheet a{cursor:text}
+.sheet a:hover{color:var(--blue-lit)}
+
+/* ---------- форма флага ---------- */
+.donate{
+  width:min(420px,100%);
+  margin:clamp(16px,2.8vh,24px) auto 0;
+  text-align:center;
+}
+.donate-title{
+  margin:0 0 7px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
+}
+.donate-row{
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid rgba(242,236,223,.22);
+  padding-bottom:6px;
+  transition:border-color .15s ease;
+}
+.donate-row:focus-within{border-color:var(--blue)}
+#flag-input{
+  flex:1;min-width:0;background:none;border:0;padding:4px 2px;
+  color:var(--ink);font:13px var(--mono);letter-spacing:.02em;outline:none;
+}
+#flag-input::placeholder{color:var(--dim)}
+.donate button{
+  border:1px solid rgba(217,67,31,.55);border-radius:6px;padding:5px 11px;
+  color:var(--blue-lit);font:10.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.donate button:hover{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.donate-note{margin:8px 0 0;font-size:10.5px;color:var(--dim);min-height:1.2em}
+.donate-note b{color:var(--muted);font-weight:500}
+
+.stack{
+  flex:1;
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:0;
 }
