@@ -70,12 +70,10 @@
     });
   }
 
+  if (win) win.addEventListener('cancel', e => e.preventDefault());
+
   function showWin() {
     if (win && !win.open) win.showModal();
-  }
-
-  if (win) {
-    win.addEventListener('click', e => { if (e.target === win) win.close(); });
   }
 
   /* w → ww → www */
@@ -125,6 +123,11 @@
     );
     if (wPress % 7 === 0) showWin();
   });
+
+  /* пасхалка закрывается только кнопкой */
+  addEventListener('keydown', e => {
+    if (win && win.open && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); }
+  }, true);
 
   /* konami */
   const seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];

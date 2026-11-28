@@ -207,7 +207,7 @@ h1{animation:fadeUp .75s var(--ease-out) .12s both}
   margin:0;
   border:0;
   padding:0;
-  background:var(--blue);
+  background:var(--bg);
   color:var(--ink);
   text-align:center;
   overflow:hidden;
@@ -220,14 +220,14 @@ h1{animation:fadeUp .75s var(--ease-out) .12s both}
 .win form{margin-top:20px}
 .win-kicker{
   margin:0;
-  font-size:clamp(11px,1.7vw,15px);
-  letter-spacing:.34em;
+  font-size:clamp(20px,4.6vw,42px);
+  letter-spacing:.06em;
   text-transform:uppercase;
-  color:var(--ink);
-  opacity:.92;
-  animation:fadeIn .4s ease both;
+  color:var(--blue);
+  opacity:1;
+  animation:slam .5s var(--ease-out) both;
 }
-.win::backdrop{background:var(--blue)}
+.win::backdrop{background:var(--bg)}
 .win-word{
   margin:0;
   font-family:var(--display);
