@@ -185,12 +185,7 @@ h1{animation:fadeUp .75s var(--ease-out) .12s both}
 
 
 /* ---------- мелочи ---------- */
-.flag{
-  color:var(--ink);
-  border-bottom:1px dotted rgba(242,236,223,.35);
-  transition:color .15s ease,border-color .15s ease;
-}
-.flag:hover{color:var(--blue);border-color:var(--blue)}
+.flag{color:var(--ink)}
 
 .spark{
   position:fixed;
