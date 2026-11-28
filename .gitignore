@@ -1,0 +1,6 @@
+bin/
+bore
+bore.tgz
+*.png
+server.log
+.psi.json
